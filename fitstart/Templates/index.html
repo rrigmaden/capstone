@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Home | FitStart{% endblock %}
+
+{% block content %}
+
+<div class="hero mb-4">
+    <h1 class="display-5 fw-bold">Welcome to FitStart!</h1>
+
+    <p class="lead">
+        Your beginner-friendly guide to building a healthier,
+        stronger you.
+    </p>
+
+    <p>
+        Choose a workout, move at your own pace, and celebrate
+        every step forward.
+    </p>
+
+    <a href="{{ url_for('workouts') }}" class="btn btn-primary btn-lg">
+        Generate a Workout
+    </a>
+</div>
+
+<h2 class="mb-3">Start Your Fitness Journey</h2>
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h3 class="h5">Beginner Workouts</h3>
+                <p>
+                    Explore full-body, upper-body, lower-body,
+                    and cardio routines.
+                </p>
+                <a href="{{ url_for('workouts') }}"
+                   class="btn btn-outline-primary">
+                    View Workouts
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h3 class="h5">Track Your Progress</h3>
+                <p>
+                    Record completed gym sessions and see how
+                    many minutes you have exercised this week.
+                </p>
+                <a href="{{ url_for('progress') }}"
+                   class="btn btn-outline-success">
+                    View Progress
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="alert alert-info mt-4">
+    <strong>Beginner tip:</strong>
+    Start with manageable weights, focus on proper form,
+    and give yourself time to recover between workouts.
+</div>
+
+{% endblock %}

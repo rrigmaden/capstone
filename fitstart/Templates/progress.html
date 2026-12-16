@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block title %}Weekly Progress | FitStart{% endblock %}
+
+{% block content %}
+
+<h1 class="mb-3">Your Weekly Progress</h1>
+
+<p class="text-muted">
+    Every workout counts. Keep building your habit one session at a time.
+</p>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-body text-center">
+                <h2 class="display-5 text-primary">
+                    {{ total_workouts }}
+                </h2>
+                <p class="mb-0">Workouts Completed This Week</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-body text-center">
+                <h2 class="display-5 text-success">
+                    {{ total_minutes }}
+                </h2>
+                <p class="mb-0">Total Minutes Exercised</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <h2 class="h4">Log a Completed Workout</h2>
+
+        <form method="POST" action="{{ url_for('progress') }}">
+            <div class="mb-3">
+                <label for="workout_type" class="form-label">
+                    Workout Type
+                </label>
+
+                <select
+                    class="form-select"
+                    id="workout_type"
+                    name="workout_type"
+                    required
+                >
+                    {% for workout_type in workout_options %}
+                    <option value="{{ workout_type }}">
+                        {{ workout_type }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label for="duration" class="form-label">
+                    Duration in minutes
+                </label>
+
+                <input
+                    type="number"
+                    class="form-control"
+                    id="duration"
+                    name="duration"
+                    min="1"
+                    max="300"
+                    placeholder="Example: 30"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="btn btn-success">
+                Save Workout
+            </button>
+        </form>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h2 class="h4">Completed Sessions This Week</h2>
+
+        {% if weekly_workouts %}
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Workout</th>
+                        <th>Duration</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for workout in weekly_workouts %}
+                    <tr>
+                        <td>{{ workout.date }}</td>
+                        <td>{{ workout.type }}</td>
+                        <td>{{ workout.duration }} minutes</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p class="mb-0">
+            No workouts logged this week yet.
+            Complete a session and record it above to get started!
+        </p>
+        {% endif %}
+    </div>
+</div>
+
+{% endblock %}
